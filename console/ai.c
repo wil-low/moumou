@@ -40,7 +40,7 @@ Suit ai_demand_suit(GameState *state) {
         return (Suit)max_idx;
     } break;
     default: // Level_1
-        return SUITS[rand() % SuitCount];
+        return rand() % SuitCount;
     }
     return (Suit)Undefined; // never reach here
 }
