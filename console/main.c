@@ -19,6 +19,7 @@ void setup() {
         state->_players[i]._score = 0;
     state->_players[0]._level = PLAYER0_LEVEL;
     state->_players[1]._level = PLAYER1_LEVEL;
+    state->_id = 0;
 
     new_round(state);
 }

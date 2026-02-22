@@ -73,7 +73,7 @@ typedef struct {
 } Player;
 
 typedef struct {
-    uint8_t _items[MAX_CARDS_IN_HAND];
+    uint8_t _items[SuitCount * ValueCount];
     uint8_t _count;
     bool _draw;
     bool _pass;
@@ -91,6 +91,7 @@ typedef struct {
     ValidMoves _valid_moves;
     Card _last_card;
     uint8_t _moumou_counter;
+    uint16_t _id;
 } GameState;
 
 void recycle_deck(GameState *state);

@@ -39,11 +39,9 @@ Card deal(GameState *state) {
 bool draw(GameState *state, uint8_t player_idx, uint8_t count) {
     Player *p = &state->_players[player_idx];
     for (uint8_t i = 0; i < count; i++) {
-        if (p->_hand._count < MAX_CARDS_IN_HAND) {
-            Card card = deal(state);
-            p->_hand._items[p->_hand._count] = card;
-            p->_hand._count++;
-        }
+        Card card = deal(state);
+        p->_hand._items[p->_hand._count] = card;
+        p->_hand._count++;
     }
     return true;
 }
@@ -215,10 +213,20 @@ void update_score(GameState *state) {
     for (uint8_t i = 0; i < PLAYER_COUNT; ++i) {
         Player *p = &state->_players[i];
         p->_score += hand_score(state, i);
-        printf("Player #%d score: %d\n", i, p->_score);
+        if (p->_level == Human)
+            printf("Player %d (Human) score: %d\n", i, p->_score);
+        else
+            printf("Player %d (Bot Lev.%d) score: %d\n", i, p->_level,
+                   p->_score);
     }
 
-    input_wait("\nPress Enter to start a new round...");
+    state->_id++;
+    if (state->_id > MAX_GAMES) {
+        input_wait("MAX_GAMES reached. Press Enter...");
+        state->_id = 0;
+    }
+    if (state->_players[0]._level == Human)
+        input_wait("Press Enter...");
 }
 
 uint8_t input_move(GameState *state) {

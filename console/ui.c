@@ -66,7 +66,7 @@ void render_table(GameState *state) {
 void render_game(GameState *state) {
     if (RENDER_BOT_MOVES ||
         state->_players[state->_cur_player]._level == Human) {
-        printf("\n");
+        printf("\n----\n");
         if (PLAYER0_LEVEL == Human && PLAYER1_LEVEL == Human) {
             // rotate table
             render_player(state, 1 - state->_cur_player);

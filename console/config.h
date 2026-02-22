@@ -3,7 +3,7 @@
 
 #define PLAYER_COUNT 2
 #define INITIAL_HAND 5
-#define MAX_CARDS_IN_HAND 16
+#define MAX_GAMES 1000
 
 #define PLAYER0_LEVEL Human
 #define PLAYER1_LEVEL Level_2
