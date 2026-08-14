@@ -5,13 +5,9 @@ class_name Card extends Area2D
 @onready var _back: Sprite2D = $Back
 @onready var _rank_label: Label = $CollisionShape2D/Rank
 
-# 13 ranks for standard 52-card deck
+# 9 ranks for Moumou (6-A)
 enum Rank {
-	Two = 0,
-	Three,
-	Four,
-	Five,
-	Six,
+	Six = 0,
 	Seven,
 	Eight,
 	Nine,
@@ -24,14 +20,12 @@ enum Rank {
 
 enum Suit { CLUBS, DIAMONDS, HEARTS, SPADES }
 
-const RANK_NAMES: String = "23456789TJQKA"
-var RANK_LABELS: Array[String] = [
-	"2", "3", "4", "5", "6", "7", "8", "9", String.chr(237) + "0", "J", "Q", "K", "A"
-]
+const RANK_NAMES: String = "6789TJQKA"
+var RANK_LABELS: Array[String] = ["6", "7", "8", "9", "T", "J", "Q", "K", "A"]
 const SUIT_NAMES: String = "cdhs"
 
 const RANKS_PER_TYPE := 4
-const NUM_RANKS := 13
+const NUM_RANKS := 9
 
 static func cards_equal(a: Array[Card], b: Array[Card]) -> bool:
 	if a.size() != b.size():
@@ -83,23 +77,13 @@ func _update_display() -> void:
 	else:
 		_back.modulate.a = 1
 
-## Capture point value: 2-9 face, 10=10, Ace=1/11 (caller chooses), Q=13, K=14, J=0
-func get_point_value() -> int:
+## Hand score value for round-over scoring: J=20, A=15, K/Q=10, others=0
+func get_value() -> int:
 	match rank:
-		Rank.Two: return 2
-		Rank.Three: return 3
-		Rank.Four: return 4
-		Rank.Five: return 5
-		Rank.Six: return 6
-		Rank.Seven: return 7
-		Rank.Eight: return 8
-		Rank.Nine: return 9
-		Rank.Ten: return 10
-		Rank.Jack: return 0
-		Rank.Queen: return 13
-		Rank.King: return 14
-		Rank.Ace: return 1
-	return 0
+		Rank.Jack: return 20
+		Rank.Ace: return 15
+		Rank.King, Rank.Queen: return 10
+		_: return 0
 
 
 func _ready() -> void:
