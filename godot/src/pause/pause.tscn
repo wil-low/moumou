@@ -85,6 +85,85 @@ grow_horizontal = 2
 grow_vertical = 2
 flat = true
 
+[node name="ModeLabel" type="Label" parent="." unique_id=300000001]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 27.0
+offset_top = 3.0
+offset_right = 59.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "MODE"
+label_settings = ExtResource("5_m0fkg")
+horizontal_alignment = 1
+
+[node name="ModeButton" type="Button" parent="ModeLabel" unique_id=300000002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="ModePanel" type="Panel" parent="." unique_id=300000003]
+visible = false
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 74.0
+offset_bottom = 38.0
+
+[node name="ModeVBox" type="VBoxContainer" parent="ModePanel" unique_id=300000004]
+layout_mode = 2
+
+[node name="HHLabel" type="Label" parent="ModePanel/ModeVBox" unique_id=300000005]
+layout_mode = 2
+text = "H/H"
+label_settings = ExtResource("5_m0fkg")
+horizontal_alignment = 1
+
+[node name="HHButton" type="Button" parent="ModePanel/ModeVBox" unique_id=300000006]
+layout_mode = 2
+flat = true
+expand_icon = true
+
+[node name="HALabel" type="Label" parent="ModePanel/ModeVBox" unique_id=300000007]
+layout_mode = 2
+text = "H/AI"
+label_settings = ExtResource("5_m0fkg")
+horizontal_alignment = 1
+
+[node name="HAButton" type="Button" parent="ModePanel/ModeVBox" unique_id=300000008]
+layout_mode = 2
+flat = true
+expand_icon = true
+
+[node name="AIHLabel" type="Label" parent="ModePanel/ModeVBox" unique_id=300000009]
+layout_mode = 2
+text = "AI/H"
+label_settings = ExtResource("5_m0fkg")
+horizontal_alignment = 1
+
+[node name="AIHButton" type="Button" parent="ModePanel/ModeVBox" unique_id=300000010]
+layout_mode = 2
+flat = true
+expand_icon = true
+
+[node name="AALabel" type="Label" parent="ModePanel/ModeVBox" unique_id=300000011]
+layout_mode = 2
+text = "AI/AI"
+label_settings = ExtResource("5_m0fkg")
+horizontal_alignment = 1
+
+[node name="AAButton" type="Button" parent="ModePanel/ModeVBox" unique_id=300000012]
+layout_mode = 2
+flat = true
+expand_icon = true
+
 [node name="ExitLabel" type="Label" parent="." unique_id=276000493]
 anchors_preset = 8
 anchor_left = 0.5
@@ -113,4 +192,9 @@ flat = true
 [connection signal="pressed" from="ResumeLabel/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="StatsLabel/StatsButton" to="." method="_on_stats_button_pressed"]
 [connection signal="pressed" from="HelpLabel/HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="pressed" from="ModeLabel/ModeButton" to="." method="_on_mode_button_pressed"]
+[connection signal="pressed" from="ModePanel/ModeVBox/HHButton" to="." method="_on_mode_hh_pressed"]
+[connection signal="pressed" from="ModePanel/ModeVBox/HAButton" to="." method="_on_mode_ha_pressed"]
+[connection signal="pressed" from="ModePanel/ModeVBox/AIHButton" to="." method="_on_mode_aih_pressed"]
+[connection signal="pressed" from="ModePanel/ModeVBox/AAButton" to="." method="_on_mode_aa_pressed"]
 [connection signal="pressed" from="ExitLabel/ExitButton" to="." method="_on_exit_button_pressed"]

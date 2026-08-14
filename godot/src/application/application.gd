@@ -175,6 +175,26 @@ func _on_pause_help_pressed() -> void:
 	_help.show()
 
 
+func _on_pause_mode_changed(mode: int) -> void:
+	# mode: 0=HH, 1=HA, 2=AIH, 3=AA
+	var levels: Array[Player.AI_Level] = [
+		Player.AI_Level.Human, Player.AI_Level.Human,
+	]
+	if mode == 1:
+		levels = [Player.AI_Level.Human, Player.AI_Level.Level_2]
+	elif mode == 2:
+		levels = [Player.AI_Level.Level_2, Player.AI_Level.Human]
+	elif mode == 3:
+		levels = [Player.AI_Level.Level_2, Player.AI_Level.Level_2]
+	for i in levels.size():
+		_main._players[i].ai_level = levels[i]
+	_main._players[2].ai_level = Player.AI_Level.Disabled
+	_main._players[3].ai_level = Player.AI_Level.Disabled
+	_pause.hide()
+	_main.get_tree().paused = false
+	_main.show()
+
+
 func _on_scores_back_pressed() -> void:
 	_scores.hide()
 	_main.get_tree().paused = false
