@@ -254,11 +254,9 @@ func _start_turn() -> void:
 
 func _next_turn() -> void:
 	"""Task #48: Next turn logic."""
-	# Check if opponent should skip
+	# Check if opponent should skip (current player plays again)
 	if _game.flags & Flag.FLAG_OPPONENT_SKIPS:
-		_game.flags &= ~Flag.FLAG_OPPONENT_SKITS
-		var next_player := (_game.cur_player + 1) % 2
-		_game.cur_player = next_player
+		_game.flags &= ~Flag.FLAG_OPPONENT_SKIPS
 		_game.flags = 0
 		_start_turn()
 		return
@@ -431,8 +429,7 @@ func apply_pending_effects_and_move_to_played() -> void:
 	# Apply draw effects for 7/8/Kc
 	if _game.flags & Flag.FLAG_DRAW:
 		var opponent := (_game.cur_player + 1) % 2
-		var count := 1
-		# Count 7s and 8s
+		var count := 0
 		for c in _table_cards:
 			if c.rank == Card.Rank.Seven:
 				count += 1
@@ -782,6 +779,30 @@ func _on_score_button_pressed() -> void:
 	hide()
 	get_tree().paused = true
 	scores_pressed.emit()
+
+
+func _on_play_button_pressed() -> void:
+	"""Task #54: Apply pending effects, move cards to played pile."""
+	if _game.game_mode != GameMode.MODE_PLAYER_MOVE:
+		return
+	if _table_cards.is_empty():
+		return
+
+	apply_pending_effects_and_move_to_played()
+
+	# Check for Moumou → round over
+	if _game.flags & Flag.FLAG_MOUMOU:
+		_show_round_over(true)
+		return
+
+	# Check for empty hand → round over
+	var p := _game.players[_game.cur_player]
+	if p and p.is_empty():
+		_show_round_over(false)
+		return
+
+	# Next turn
+	_next_turn()
 
 
 func _on_scores_back_pressed() -> void:
