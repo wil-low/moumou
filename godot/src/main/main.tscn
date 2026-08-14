@@ -58,6 +58,13 @@ offset_right = 20.0
 offset_bottom = 14.0
 texture_normal = ExtResource("5_4dugh")
 
+[node name="PlayButton" type="Button" parent="Table" unique_id=1000000001]
+offset_left = 16.0
+offset_top = 0.0
+offset_right = 26.0
+offset_bottom = 10.0
+flat = true
+
 [node name="MessageBox" type="ColorRect" parent="." unique_id=499735349]
 visible = false
 offset_left = 10.0
@@ -152,3 +159,4 @@ visible = false
 [connection signal="pressed" from="Table/AddButton" to="." method="_on_add_button_pressed"]
 [connection signal="pressed" from="ScoreLabel/ScoreButton" to="." method="_on_score_button_pressed"]
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="Table/PlayButton" to="." method="_on_play_button_pressed"]

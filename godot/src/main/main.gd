@@ -69,6 +69,8 @@ var _valid_moves: ValidMoves
 var _speed: float = 1.0
 var _max_score: int = 100
 var _round_scores: Array[int] = [0, 0]
+var _players: Array[Player] = []
+var _table_cards: Array[Card] = []
 
 # UI refs
 @onready var _deck: Deck = $Deck
@@ -91,6 +93,7 @@ func _ready() -> void:
 	_table.hide()
 	_message_box.hide()
 	_players = [_player0, _player1, _player2]
+	_table_cards = []
 	for p in _players:
 		if p:
 			p.move_chosen.connect(_on_move_chosen)
@@ -739,6 +742,8 @@ func _on_message_button_pressed() -> void:
 	# Check for Moumou
 	var is_moumou := _game.flags & Flag.FLAG_MOUMOU
 	_show_round_over(is_moumou != 0)
+	await Animator.delay(0.2)
+	_on_round_over_continue()
 
 	# After tap, transition to next round
 	# (awaited by caller)
