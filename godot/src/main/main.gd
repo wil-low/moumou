@@ -143,6 +143,14 @@ func init_players(max_score: int, start_game: bool, ai_levels: Array[Player.AI_L
 		_player0._active = true
 		_player1._active = true
 	elif vs_mode == 2:
+		# AI vs Human: P0 AI, P1 Human
+		_player0.ai_level = ai_levels[0]
+		_player1.ai_level = Player.AI_Level.Human
+		_player0.visible = true
+		_player1.visible = true
+		_player0._active = true
+		_player1._active = true
+	elif vs_mode == 3:
 		# AI vs AI
 		_player0.ai_level = ai_levels[0]
 		_player1.ai_level = ai_levels[1]

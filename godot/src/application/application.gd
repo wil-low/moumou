@@ -15,6 +15,7 @@ extends Node2D
 @export var max_score: int = 101
 
 const OPTIONS_FILE := "user://options.cfg"
+var _vs_mode: int = 0  # 0=HH, 1=HA, 2=AIH, 3=AA
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -92,6 +93,7 @@ func _on_level_selector_levels_changed(levels: Array[Player.AI_Level], speed: in
 	for i in _main._players.size():
 		_main._players[i].ai_level = levels[i]
 	Animator._speed = pow(2, speed)
+	vs_mode = _derive_vs_mode(levels)
 	save_config()
 	_start.show()
 
@@ -104,7 +106,7 @@ func _on_main_menu_pressed() -> void:
 
 func prepare_main() -> void:
 	"""Check for saved game — load it or start fresh."""
-	_main.init_players(random_seed if random_seed != 0 else Time.get_ticks_usec(), max_score, false)
+	_main.init_players(random_seed if random_seed != 0 else Time.get_ticks_usec(), max_score, false, _vs_mode)
 	_main.show()
 	if FileAccess.file_exists(Main.SAVE_PATH):
 		_main._load_game()
@@ -114,6 +116,17 @@ func prepare_main() -> void:
 
 func _on_start_play_pressed() -> void:
 	prepare_main()
+
+func _derive_vs_mode(levels: Array[Player.AI_Level]) -> int:
+	var p0_human := levels[0] == Player.AI_Level.Human
+	var p1_human := levels[1] == Player.AI_Level.Human
+	if p0_human and p1_human:
+		return 0
+	if p0_human and not p1_human:
+		return 1
+	if not p0_human and p1_human:
+		return 2
+	return 3
 
 
 func _on_start_settings_pressed() -> void:

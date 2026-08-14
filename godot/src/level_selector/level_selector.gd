@@ -22,10 +22,8 @@ func _on_back_button_pressed() -> void:
 		result[level.player_num] = level.ai_level
 		if level.ai_level != Player.AI_Level.Disabled:
 			player_count += 1
-	if player_count > 1:
-		if FileAccess.file_exists(Main.SAVE_PATH):
-			DirAccess.remove_absolute(Main.SAVE_PATH)
+	if player_count == 2:
 		hide()
 		levels_changed.emit(result, _speed_level.level)
 	else:
-		print("Too few players")
+		print("Need exactly 2 players for Moumou")
