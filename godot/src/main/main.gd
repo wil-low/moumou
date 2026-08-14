@@ -234,6 +234,9 @@ func _deal_to_table(card: Card) -> void:
 
 # ─── Game Loop (Task #47) ───────────────────────────────────────────────────
 
+func _process(_delta: float) -> void:
+	process_game()
+
 func process_game() -> void:
 	match _game.game_mode:
 		GameMode.MODE_PLAYER_MOVE:
@@ -241,8 +244,11 @@ func process_game() -> void:
 				# Human player: wait for card_clicked signal
 				pass
 			else:
-				# AI player
-				_ai_select_move()
+				# AI player: only trigger if not already animating
+				if _ai_waiting == false:
+					_ai_waiting = true
+					await _ai_turn()
+					_ai_waiting = false
 		GameMode.MODE_ANIMATE:
 			# Wait for animation to complete (handled by awaits)
 			pass
@@ -252,6 +258,53 @@ func process_game() -> void:
 		GameMode.MODE_ROUND_OVER:
 			# Wait for tap to continue
 			pass
+
+var _ai_waiting: bool = false
+
+func _ai_turn() -> void:
+	"""Task #47: AI turn without await in per-frame loop."""
+	var p := _game.players[_game.cur_player]
+	if not p or p.is_human():
+		return
+
+	var moves := find_valid_moves(_game.cur_player)
+	if moves.count == 0:
+		if _game.flags & Flag.FLAG_DRAW:
+			var card := _deck.draw_card()
+			if card:
+				_animation_layer.add_child(card)
+				card.faceup = true
+				card.global_position = _deck.global_position
+				var dst: Vector2 = p.hand.get_append_position()
+				await Animator.move_card(card, dst, 0.2)
+				p.add_card(card)
+				card.position = p.hand.to_local(dst)
+		_next_turn()
+		return
+
+	var chosen_card: Card
+	if p.ai_level == Player.AI_Level.Level_1:
+		chosen_card = moves.items[0]
+	elif p.ai_level == Player.AI_Level.Level_2:
+		var idx := randi() % moves.count
+		chosen_card = moves.items[idx]
+	else:
+		chosen_card = moves.items[0]
+
+	var card_idx := -1
+	for i in range(p.hand.get_child_count()):
+		if p.hand.get_child(i) == chosen_card:
+			card_idx = i
+			break
+
+	if card_idx < 0:
+		return
+
+	if chosen_card.rank == Card.Rank.Jack:
+		_ai_demand_suit()
+		await Animator.delay(0.1)
+
+	await play_card(card_idx, _game.cur_player)
 
 
 func _start_turn() -> void:
