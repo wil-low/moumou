@@ -89,6 +89,16 @@ var _table_cards: Array[Card] = []
 
 @onready var _score_label: Label = $ScoreLabel
 
+# Round-over refs
+@onready var _round_over_panel: ColorRect = $RoundOverPanel
+@onready var _round_over_title: Label = $RoundOverPanel/RoundOverContent/RoundOverTitle
+@onready var _round_over_subtitle: Label = $RoundOverPanel/RoundOverContent/RoundOverSubtitle
+@onready var _round_over_p1_hand: Deck = $RoundOverPanel/RoundOverContent/RoundOverP1Hand
+@onready var _round_over_p1_score: Label = $RoundOverPanel/RoundOverContent/RoundOverP1Score
+@onready var _round_over_p2_hand: Deck = $RoundOverPanel/RoundOverContent/RoundOverP2Hand
+@onready var _round_over_p2_score: Label = $RoundOverPanel/RoundOverContent/RoundOverP2Score
+@onready var _round_over_continue: Button = $RoundOverPanel/RoundOverContent/RoundOverButton
+
 
 func _ready() -> void:
 	_table.hide()
@@ -713,28 +723,35 @@ func calculate_hand_score(player_idx: int) -> int:
 
 
 func _show_round_over(is_moumou: bool) -> void:
-	"""Task #66: Show round-over screen."""
+	"""Task #66: Show round-over screen with mini-decks and cumulative scores."""
 	_game.game_mode = GameMode.MODE_ROUND_OVER
 
-	var lines := []
-	lines.append("ROUND COMPLETE:")
+	# Title and subtitle
+	_round_over_title.text = "ROUND COMPLETE:"
 	if is_moumou:
-		lines.append("MOUMOU!")
+		_round_over_subtitle.text = "MOUMOU!"
 	else:
-		lines.append("EMPTY HAND")
+		_round_over_subtitle.text = "EMPTY HAND"
 
-	lines.append("")
-	for i in range(2):
-		var p := _game.players[i]
-		var score := calculate_hand_score(i)
-		var label := "P%d" % (i + 1)
-		lines.append("%s: %d" % [label, score])
-
+	# Calculate scores
 	_round_scores[0] = calculate_hand_score(0)
 	_round_scores[1] = calculate_hand_score(1)
 
-	_message_label.text = "\n".join(lines)
-	_message_box.show()
+	# Show mini-decks and scores
+	_round_over_p1_hand.clear()
+	_round_over_p2_hand.clear()
+	for c in _game.players[0].hand.get_children():
+		var mini := _create_mini_card(c)
+		_round_over_p1_hand.add_card(mini)
+	for c in _game.players[1].hand.get_children():
+		var mini := _create_mini_card(c)
+		_round_over_p2_hand.add_card(mini)
+
+	_round_over_p1_score.text = "P1: %d (cum: %d)" % [_round_scores[0], _round_scores[0]]
+	_round_over_p2_score.text = "P2: %d (cum: %d)" % [_round_scores[1], _round_scores[1]]
+
+	# Show panel
+	_round_over_panel.show()
 
 
 func _on_message_button_pressed() -> void:
@@ -753,7 +770,11 @@ func _on_message_button_pressed() -> void:
 
 func _on_round_over_continue() -> void:
 	"""Transition to next round."""
-	_message_box.hide()
+	_round_over_panel.hide()
+
+	# Accumulate scores
+	for i in range(2):
+		_round_scores[i] += calculate_hand_score(i)
 
 	# Clear hands
 	for p in _game.players:
@@ -774,6 +795,16 @@ func _get_last_table_card() -> Card:
 	if _table_cards.size() > 0:
 		return _table_cards[_table_cards.size() - 1]
 	return null
+
+
+func _create_mini_card(src: Card) -> Card:
+	"""Create a mini card instance for round-over display."""
+	var mini := preload("res://card/card.tscn").instantiate()
+	mini.rank = src.rank
+	mini.suit = src.suit
+	mini.faceup = true
+	mini.scale = Vector2(0.6, 0.6)
+	return mini
 
 
 func _on_menu_button_pressed() -> void:

@@ -143,6 +143,75 @@ grow_horizontal = 2
 grow_vertical = 2
 flat = true
 
+[node name="RoundOverPanel" type="ColorRect" parent="." unique_id=800000001]
+visible = false
+color = Color(0.15, 0.15, 0.15, 0.95)
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 80.0
+offset_bottom = 42.0
+
+[node name="RoundOverContent" type="VBoxContainer" parent="RoundOverPanel" unique_id=800000002]
+layout_mode = 3
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 76.0
+offset_bottom = 36.0
+
+[node name="RoundOverTitle" type="Label" parent="RoundOverPanel/RoundOverContent" unique_id=800000003]
+layout_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+text = "ROUND COMPLETE:"
+label_settings = ExtResource("16_n3o0a")
+horizontal_alignment = 1
+
+[node name="RoundOverSubtitle" type="Label" parent="RoundOverPanel/RoundOverContent" unique_id=800000004]
+layout_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+text = "MOUMOU!"
+label_settings = ExtResource("16_n3o0a")
+horizontal_alignment = 1
+
+[node name="RoundOverP1Hand" type="Deck" parent="RoundOverPanel/RoundOverContent" unique_id=800000005]
+fan_offset = 8
+
+[node name="RoundOverP1Score" type="Label" parent="RoundOverPanel/RoundOverContent" unique_id=800000006]
+layout_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+text = "P1: 0 (cum: 0)"
+label_settings = ExtResource("16_n3o0a")
+horizontal_alignment = 1
+
+[node name="RoundOverP2Hand" type="Deck" parent="RoundOverPanel/RoundOverContent" unique_id=800000007]
+fan_offset = 8
+
+[node name="RoundOverP2Score" type="Label" parent="RoundOverPanel/RoundOverContent" unique_id=800000008]
+layout_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+text = "P2: 0 (cum: 0)"
+label_settings = ExtResource("16_n3o0a")
+horizontal_alignment = 1
+
+[node name="RoundOverContinue" type="Label" parent="RoundOverPanel/RoundOverContent" unique_id=800000009]
+layout_mode = 3
+grow_horizontal = 2
+grow_vertical = 2
+text = "tap to continue"
+label_settings = ExtResource("16_n3o0a")
+horizontal_alignment = 1
+
+[node name="RoundOverButton" type="Button" parent="RoundOverPanel/RoundOverContent" unique_id=800000010]
+layout_mode = 3
+offset_left = 10.0
+offset_top = 0.0
+offset_right = 66.0
+offset_bottom = 8.0
+flat = true
+
 [node name="MenuButton" type="TextureButton" parent="." unique_id=1431577744]
 offset_left = 77.0
 offset_top = 41.0
@@ -160,3 +229,4 @@ visible = false
 [connection signal="pressed" from="ScoreLabel/ScoreButton" to="." method="_on_score_button_pressed"]
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="Table/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="RoundOverPanel/RoundOverButton" to="." method="_on_round_over_continue"]
