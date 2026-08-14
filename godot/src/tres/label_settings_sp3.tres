@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://c04winq12lyfs"]
+
+[ext_resource type="FontFile" uid="uid://d3c67v57xilth" path="res://Gamebuino.ttf" id="1_84kkq"]
+
+[resource]
+font = ExtResource("1_84kkq")
+font_size = 7
+font_color = Color(0, 0, 0, 1)

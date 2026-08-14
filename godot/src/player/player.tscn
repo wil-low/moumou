@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c1q7doxejnam"]
+
+[ext_resource type="Script" uid="uid://dis0vq55x0gff" path="res://player/player.gd" id="1_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://cex2qhx27kx6p" path="res://deck/deck.tscn" id="2_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://d0q3mfx7nmlf5" path="res://card/card.tscn" id="3_g6k8r"]
+[ext_resource type="PackedScene" uid="uid://duu00tu6jeqix" path="res://digit_sprite/digit_sprite.tscn" id="4_yw30f"]
+[ext_resource type="Texture2D" uid="uid://lgmow3unpx6k" path="res://player/badges.png" id="5_qjkh3"]
+
+[node name="Player" type="Node2D" unique_id=1231112012]
+script = ExtResource("1_qjkh3")
+idx = null
+
+[node name="Hand" parent="." unique_id=89891141 instance=ExtResource("2_qjkh3")]
+
+[node name="Card" parent="Hand" unique_id=1111454611 instance=ExtResource("3_g6k8r")]
+
+[node name="Badge" parent="." unique_id=1535539659 instance=ExtResource("4_yw30f")]
+position = Vector2(3, -4)
+texture = ExtResource("5_qjkh3")
+offset = Vector2(1.5, 1)
+hframes = 5
+
+[node name="Current" type="ColorRect" parent="." unique_id=1071827759]
+visible = false
+offset_top = -2.0
+offset_right = 10.0
+offset_bottom = -1.0
+color = Color(0, 0, 0, 1)

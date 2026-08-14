@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dt4hdq1bl4mq7"]
+
+[ext_resource type="Script" uid="uid://y2qm3ay1yunn" path="res://scores/scores.gd" id="1_cb2cs"]
+[ext_resource type="PackedScene" uid="uid://b0lta4wy5sobn" path="res://scores/column.tscn" id="3_awv07"]
+[ext_resource type="LabelSettings" uid="uid://bqe2prdrlv84l" path="res://tres/label_settings.tres" id="3_cb2cs"]
+
+[node name="Scores" type="Node2D" unique_id=1410680190]
+script = ExtResource("1_cb2cs")
+metadata/_edit_vertical_guides_ = [3.0, 81.0, 84.0]
+metadata/_edit_horizontal_guides_ = [2.0, 46.0]
+
+[node name="Button" type="Button" parent="." unique_id=900216220]
+offset_right = 84.0
+offset_bottom = 46.0
+flat = true
+
+[node name="Players" type="Node2D" parent="." unique_id=841646691]
+position = Vector2(1, 0)
+
+[node name="P0" parent="Players" unique_id=1018931791 instance=ExtResource("3_awv07")]
+position = Vector2(39, 2)
+
+[node name="P1" parent="Players" unique_id=217760952 instance=ExtResource("3_awv07")]
+position = Vector2(54, 2)
+
+[node name="P2" parent="Players" unique_id=2138047019 instance=ExtResource("3_awv07")]
+position = Vector2(69, 2)
+
+[node name="RowTitles" type="Node2D" parent="." unique_id=144049062]
+position = Vector2(1, 0)
+
+[node name="PreviousTotal" type="Label" parent="RowTitles" unique_id=285037739]
+offset_left = 2.0
+offset_top = 9.0
+offset_right = 22.0
+offset_bottom = 15.0
+text = "Previous"
+label_settings = ExtResource("3_cb2cs")
+metadata/_edit_use_anchors_ = true
+
+[node name="CardPoints" type="Label" parent="RowTitles" unique_id=273808764]
+offset_left = 2.0
+offset_top = 16.0
+offset_right = 34.0
+offset_bottom = 22.0
+text = "Card Pts"
+label_settings = ExtResource("3_cb2cs")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tablanette" type="Label" parent="RowTitles" unique_id=1306821330]
+offset_left = 2.0
+offset_top = 23.0
+offset_right = 34.0
+offset_bottom = 29.0
+text = "Tablanet"
+label_settings = ExtResource("3_cb2cs")
+metadata/_edit_use_anchors_ = true
+
+[node name="Majority" type="Label" parent="RowTitles" unique_id=1857054353]
+offset_left = 2.0
+offset_top = 30.0
+offset_right = 42.0
+offset_bottom = 42.0
+text = "Captured"
+label_settings = ExtResource("3_cb2cs")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="RowTitles" unique_id=1983998168]
+offset_left = 1.0
+offset_top = 37.0
+offset_right = 81.0
+offset_bottom = 38.0
+color = Color(0, 0, 0, 1)
+
+[node name="Total" type="Label" parent="RowTitles" unique_id=1183554553]
+offset_left = 2.0
+offset_top = 40.0
+offset_right = 42.0
+offset_bottom = 52.0
+text = "GOAL:XXX"
+label_settings = ExtResource("3_cb2cs")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

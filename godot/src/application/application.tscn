@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ddwba24nefrar"]
+
+[ext_resource type="Script" uid="uid://nd6260ie4thd" path="res://application/application.gd" id="1_cwjks"]
+[ext_resource type="PackedScene" uid="uid://c5r2e1aj3mjeo" path="res://main/main.tscn" id="2_iw25e"]
+[ext_resource type="PackedScene" uid="uid://c37whatool5hs" path="res://start/start.tscn" id="2_q47qx"]
+[ext_resource type="PackedScene" uid="uid://ru737cyvq1i7" path="res://level_selector/level_selector.tscn" id="5_hn6yr"]
+[ext_resource type="PackedScene" uid="uid://cnutq3ty1kcof" path="res://pause/pause.tscn" id="5_nscpw"]
+[ext_resource type="PackedScene" uid="uid://benc3e03kmvd0" path="res://stats/stats.tscn" id="6_hn6yr"]
+[ext_resource type="PackedScene" uid="uid://b8o5ucmniyq87" path="res://help/help.tscn" id="7_5prqa"]
+[ext_resource type="PackedScene" uid="uid://dt4hdq1bl4mq7" path="res://scores/scores.tscn" id="8_oe2q5"]
+[ext_resource type="PackedScene" uid="uid://ls3khkknso2u" path="res://scores/winner.tscn" id="9_e21wv"]
+
+[node name="Application" type="Node2D" unique_id=653458706]
+script = ExtResource("1_cwjks")
+
+[node name="Start" parent="." unique_id=1602353910 instance=ExtResource("2_q47qx")]
+
+[node name="Main" parent="." unique_id=287543303 instance=ExtResource("2_iw25e")]
+visible = false
+
+[node name="Pause" parent="." unique_id=1945187376 instance=ExtResource("5_nscpw")]
+process_mode = 3
+visible = false
+
+[node name="LevelSelector" parent="." unique_id=1410680190 instance=ExtResource("5_hn6yr")]
+visible = false
+
+[node name="Stats" parent="." unique_id=1285631197 instance=ExtResource("6_hn6yr")]
+process_mode = 3
+visible = false
+
+[node name="Help" parent="." unique_id=2023718030 instance=ExtResource("7_5prqa")]
+process_mode = 3
+visible = false
+
+[node name="Scores" parent="." unique_id=493285258 instance=ExtResource("8_oe2q5")]
+process_mode = 3
+visible = false
+
+[node name="Winner" parent="." unique_id=91934267 instance=ExtResource("9_e21wv")]
+visible = false
+
+[connection signal="help_pressed" from="Start" to="." method="_on_start_help_pressed"]
+[connection signal="play_pressed" from="Start" to="." method="_on_start_play_pressed"]
+[connection signal="settings_pressed" from="Start" to="." method="_on_start_settings_pressed"]
+[connection signal="stats_pressed" from="Start" to="." method="_on_start_stats_pressed"]
+[connection signal="game_won" from="Main" to="." method="_on_main_game_won"]
+[connection signal="menu_pressed" from="Main" to="." method="_on_main_menu_pressed"]
+[connection signal="scores_pressed" from="Main" to="." method="_on_pause_scores_pressed"]
+[connection signal="exit_pressed" from="Pause" to="." method="_on_pause_exit_pressed"]
+[connection signal="help_pressed" from="Pause" to="." method="_on_pause_help_pressed"]
+[connection signal="resume_pressed" from="Pause" to="." method="_on_pause_resume_pressed"]
+[connection signal="stats_pressed" from="Pause" to="." method="_on_pause_stats_pressed"]
+[connection signal="levels_changed" from="LevelSelector" to="." method="_on_level_selector_levels_changed"]
+[connection signal="back_pressed" from="Stats" to="." method="_on_stats_back_pressed"]
+[connection signal="back_pressed" from="Help" to="." method="_on_help_back_pressed"]
+[connection signal="back_pressed" from="Scores" to="." method="_on_scores_back_pressed"]
+[connection signal="exited" from="Winner" to="." method="_on_winner_exited"]

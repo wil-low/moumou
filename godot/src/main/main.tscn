@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://c5r2e1aj3mjeo"]
+
+[ext_resource type="PackedScene" uid="uid://c1q7doxejnam" path="res://player/player.tscn" id="1_53q0u"]
+[ext_resource type="Script" uid="uid://bxidm2wlh52rf" path="res://main/main.gd" id="1_xwkvk"]
+[ext_resource type="PackedScene" uid="uid://cex2qhx27kx6p" path="res://deck/deck.tscn" id="2_pjrb6"]
+[ext_resource type="Texture2D" uid="uid://ckkqap7hpcc05" path="res://card/to_table.png" id="5_4dugh"]
+[ext_resource type="PackedScene" uid="uid://d0q3mfx7nmlf5" path="res://card/card.tscn" id="5_kfbq2"]
+[ext_resource type="Texture2D" uid="uid://baf5mpfexuvjq" path="res://main/menu.png" id="15_5xyti"]
+[ext_resource type="LabelSettings" uid="uid://bqe2prdrlv84l" path="res://tres/label_settings.tres" id="16_n3o0a"]
+
+[node name="Main" type="Node2D" unique_id=287543303]
+script = ExtResource("1_xwkvk")
+metadata/_edit_horizontal_guides_ = [24.0, 48.0]
+metadata/_edit_vertical_guides_ = [84.0, 42.0]
+
+[node name="Player0" parent="." unique_id=1231112012 instance=ExtResource("1_53q0u")]
+position = Vector2(1, 34)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=660080316]
+offset_left = 73.0
+offset_top = 35.0
+offset_right = 84.0
+offset_bottom = 48.0
+
+[node name="Player1" parent="." unique_id=1290894075 instance=ExtResource("1_53q0u")]
+position = Vector2(1, 4)
+idx = 1
+
+[node name="Player2" parent="." unique_id=999000111 instance=ExtResource("1_53q0u")]
+position = Vector2(73, 4)
+idx = 2
+
+[node name="CaptureMarker" type="Marker2D" parent="." unique_id=1639788791]
+position = Vector2(37, 3)
+
+[node name="Deck" parent="." unique_id=535832791 instance=ExtResource("2_pjrb6")]
+position = Vector2(-10, 16)
+
+[node name="Table" type="Node2D" parent="." unique_id=1655601236]
+position = Vector2(12, 19)
+
+[node name="CentralDisplay" parent="Table" unique_id=89891141 instance=ExtResource("2_pjrb6")]
+fan_offset = 9
+
+[node name="Card" parent="Table/CentralDisplay" unique_id=1111454611 instance=ExtResource("5_kfbq2")]
+
+[node name="CaptureButton" type="Button" parent="Table" unique_id=217729471]
+visible = false
+offset_right = 10.0
+offset_bottom = 14.0
+flat = true
+
+[node name="AddButton" type="TextureButton" parent="Table" unique_id=349563923]
+visible = false
+modulate = Color(1, 1, 1, 0.29803923)
+offset_left = 10.0
+offset_right = 20.0
+offset_bottom = 14.0
+texture_normal = ExtResource("5_4dugh")
+
+[node name="MessageBox" type="ColorRect" parent="." unique_id=499735349]
+visible = false
+offset_left = 10.0
+offset_top = 13.0
+offset_right = 74.0
+offset_bottom = 22.0
+
+[node name="MessageLabel" type="Label" parent="MessageBox" unique_id=1684390544]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -3.0
+offset_right = 24.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ROUND OVER!"
+label_settings = ExtResource("16_n3o0a")
+horizontal_alignment = 1
+
+[node name="MessageButton" type="Button" parent="MessageBox" unique_id=848743360]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="DealAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=248928592]
+volume_db = -10.0
+
+[node name="InactiveAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=2115873630]
+volume_db = -10.0
+
+[node name="RoundOverAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1524916702]
+volume_db = -10.0
+
+[node name="RoundWonAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1523628593]
+
+[node name="GameOverAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=421726183]
+volume_db = -10.0
+
+[node name="GameWonAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=505401809]
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=103568779]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 78.0
+offset_top = 31.0
+offset_right = 82.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "S"
+label_settings = ExtResource("16_n3o0a")
+horizontal_alignment = 1
+
+[node name="ScoreButton" type="Button" parent="ScoreLabel" unique_id=838527015]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="MenuButton" type="TextureButton" parent="." unique_id=1431577744]
+offset_left = 77.0
+offset_top = 41.0
+offset_right = 82.0
+offset_bottom = 46.0
+texture_normal = ExtResource("15_5xyti")
+
+[node name="AnimationLayer" type="Node2D" parent="." unique_id=150676236]
+
+[node name="CapturePile" parent="." unique_id=1624321851 instance=ExtResource("2_pjrb6")]
+visible = false
+
+[connection signal="pressed" from="Table/CaptureButton" to="." method="_on_capture_button_pressed"]
+[connection signal="pressed" from="Table/AddButton" to="." method="_on_add_button_pressed"]
+[connection signal="pressed" from="ScoreLabel/ScoreButton" to="." method="_on_score_button_pressed"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

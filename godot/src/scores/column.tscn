@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b0lta4wy5sobn"]
+
+[ext_resource type="LabelSettings" uid="uid://bqe2prdrlv84l" path="res://tres/label_settings.tres" id="1_8f3k5"]
+[ext_resource type="Script" uid="uid://b52iid234n5fj" path="res://scores/column.gd" id="1_jbk4i"]
+
+[node name="ScoreColumn" type="Node2D" unique_id=1018931791]
+script = ExtResource("1_jbk4i")
+
+[node name="Player" type="Label" parent="." unique_id=1720923156]
+offset_left = 4.0
+offset_right = 12.0
+offset_bottom = 6.0
+text = "P0"
+label_settings = ExtResource("1_8f3k5")
+
+[node name="PrevTotal" type="Label" parent="." unique_id=826500806]
+offset_top = 7.0
+offset_right = 12.0
+offset_bottom = 13.0
+text = "251"
+label_settings = ExtResource("1_8f3k5")
+horizontal_alignment = 2
+
+[node name="CardPts" type="Label" parent="." unique_id=621653296]
+offset_top = 14.0
+offset_right = 12.0
+offset_bottom = 20.0
+text = "251"
+label_settings = ExtResource("1_8f3k5")
+horizontal_alignment = 2
+
+[node name="Tablanette" type="Label" parent="." unique_id=1171312352]
+offset_top = 21.0
+offset_right = 12.0
+offset_bottom = 27.0
+text = "251"
+label_settings = ExtResource("1_8f3k5")
+horizontal_alignment = 2
+
+[node name="CapturedCount" type="Label" parent="." unique_id=1323183565]
+offset_top = 28.0
+offset_right = 12.0
+offset_bottom = 34.0
+text = "251"
+label_settings = ExtResource("1_8f3k5")
+horizontal_alignment = 2
+
+[node name="Total" type="Label" parent="." unique_id=1602153651]
+offset_top = 38.0
+offset_right = 12.0
+offset_bottom = 44.0
+text = "251"
+label_settings = ExtResource("1_8f3k5")
+horizontal_alignment = 2
