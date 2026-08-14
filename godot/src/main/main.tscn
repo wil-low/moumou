@@ -26,13 +26,6 @@ offset_bottom = 48.0
 position = Vector2(1, 4)
 idx = 1
 
-[node name="Player2" parent="." unique_id=999000111 instance=ExtResource("1_53q0u")]
-position = Vector2(73, 4)
-idx = 2
-
-[node name="CaptureMarker" type="Marker2D" parent="." unique_id=1639788791]
-position = Vector2(37, 3)
-
 [node name="Deck" parent="." unique_id=535832791 instance=ExtResource("2_pjrb6")]
 position = Vector2(-10, 16)
 
@@ -43,20 +36,6 @@ position = Vector2(12, 19)
 fan_offset = 9
 
 [node name="Card" parent="Table/CentralDisplay" unique_id=1111454611 instance=ExtResource("5_kfbq2")]
-
-[node name="CaptureButton" type="Button" parent="Table" unique_id=217729471]
-visible = false
-offset_right = 10.0
-offset_bottom = 14.0
-flat = true
-
-[node name="AddButton" type="TextureButton" parent="Table" unique_id=349563923]
-visible = false
-modulate = Color(1, 1, 1, 0.29803923)
-offset_left = 10.0
-offset_right = 20.0
-offset_bottom = 14.0
-texture_normal = ExtResource("5_4dugh")
 
 [node name="PlayButton" type="Button" parent="Table" unique_id=1000000001]
 offset_left = 16.0
@@ -221,11 +200,6 @@ texture_normal = ExtResource("15_5xyti")
 
 [node name="AnimationLayer" type="Node2D" parent="." unique_id=150676236]
 
-[node name="CapturePile" parent="." unique_id=1624321851 instance=ExtResource("2_pjrb6")]
-visible = false
-
-[connection signal="pressed" from="Table/CaptureButton" to="." method="_on_capture_button_pressed"]
-[connection signal="pressed" from="Table/AddButton" to="." method="_on_add_button_pressed"]
 [connection signal="pressed" from="ScoreLabel/ScoreButton" to="." method="_on_score_button_pressed"]
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="Table/PlayButton" to="." method="_on_play_button_pressed"]

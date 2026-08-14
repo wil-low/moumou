@@ -80,7 +80,6 @@ var _table_cards: Array[Card] = []
 
 @onready var _player0: Player = $Player0
 @onready var _player1: Player = $Player1
-@onready var _player2: Player = $Player2
 @onready var _play_button: Button = $Table/PlayButton
 
 @onready var _message_box: ColorRect = $MessageBox
@@ -103,7 +102,7 @@ var _table_cards: Array[Card] = []
 func _ready() -> void:
 	_table.hide()
 	_message_box.hide()
-	_players = [_player0, _player1, _player2]
+	_players = [_player0, _player1]
 	_table_cards = []
 	for p in _players:
 		if p:
@@ -151,9 +150,6 @@ func init_players(max_score: int, start_game: bool, ai_levels: Array[Player.AI_L
 		_player1.visible = true
 		_player0._active = true
 		_player1._active = true
-
-	_player2.visible = false
-	_player2._active = false
 
 	if start_game:
 		_new_game()

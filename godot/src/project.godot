@@ -18,7 +18,6 @@ config/icon="uid://d03plnenwr1sa"
 [autoload]
 
 Animator="*uid://dn44wqmq5axw5"
-Capture="*uid://d0h4n8lso4c8q"
 
 [display]
 
