@@ -25,74 +25,48 @@ offset_bottom = 48.0
 [node name="Pages" type="Node2D" parent="." unique_id=187508409]
 
 [node name="Page1" parent="Pages" unique_id=287543303 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "-Tablanette-"
-card_description = "Fishing card game.
-52 cards.
-2 or 3 players.
-
-First to {max_score} wins."
+card_name = "How to Play"
+card_description = "36 cards (6-A, 4 suits).\nDeal 5 each. Match last\ncard's rank/suit or play Jack.\n\nPlay combos of same rank.\n6 starts new chain.\nMoumou = 4 same-rank on table."
 
 [node name="Page2" parent="Pages" unique_id=528050856 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "Card Values"
-card_description = "2-9=face
-T=10, Q=13, K=14
-A=1 or 11
-
-J=capture only
-"
+card_name = "Playing Cards"
+card_description = "Match rank OR suit.\nJack always playable.\n\nCombo: play same-rank\ncards together.\n\n6: always playable, must\nbe covered later."
 
 [node name="Page3" parent="Pages" unique_id=323951099 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "Setup"
-card_description = "Deal 6 cards each, 4 to table. Jacks buried back in stock."
+card_name = "Special: 6"
+card_description = "Always playable.\nAfter playing 6, must\ncover with: another 6,\nsame suit, or Jack.\n\nIf cannot cover -> draw\nuntil valid cover found."
 
 [node name="Page4" parent="Pages" unique_id=961613203 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "Capturing"
-card_description = "Match rank OR sum table cards to your card's value. Or both."
+card_name = "Special: 7"
+card_description = "Opponent draws 1 card\nper 7 played + continues\ntheir turn.\n\nStacks with multiple 7s."
 
 [node name="Page5" parent="Pages" unique_id=1212964394 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "Jack"
-card_description = "Jack always captures all table cards but never scores Tablanette."
+card_name = "Special: 8"
+card_description = "Opponent draws 2 cards\n+ skips their next turn.\n\nStacks with multiple 8s."
 
 [node name="Page6" parent="Pages" unique_id=2146308990 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "Tablanette"
-card_description = "Capture ALL table cards = Tablanette! Score sum of values + capturing card."
+card_name = "Special: Jack"
+card_description = "Always playable.\nDemand a suit.\n\nOpponent must play that\nsuit or another Jack.\nIf can't -> draw 1 -> if\nstill can't -> skip."
 
 [node name="Page7" parent="Pages" unique_id=330011222 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "Dealing"
-card_description = "After hands empty, deal 6 more each. Low stock: deal remainder."
+card_name = "Special: Ace"
+card_description = "Opponent skips their\nnext turn.\n\nCannot be last card to\nwin a round."
 
-[node name="Page8" parent="Pages" unique_id=440022333 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "Scoring"
-card_description = "2c=1, Td=2
-
-A,K,Q,J,T=1 each
-
-Have most cards=3"
+[node name="Page8" parent="Pages" unique_id=660044555 instance=ExtResource("1_kcg8g")]
+card_name = "Special: Kc"
+card_description = "King of Clubs only.\nOpponent draws 5 cards\n+ skips next turn.\n\nBest offensive card."
 
 [node name="Page9" parent="Pages" unique_id=550033444 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "Round End"
-card_description = "Remaining table cards go to last player who captured."
+card_name = "Scoring"
+card_description = "Jacks = 20 pts\nAces = 15 pts\nKings/Queens = 10 pts\nNumber cards = 0 pts\n\nLower score wins!"
 
 [node name="Page10" parent="Pages" unique_id=660044555 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "Game End"
-card_description = "First player to reach {max_score} points wins the game."
+card_name = "Moumou"
+card_description = "Last 4 visible table\ncards = same rank.\n\nGame ends immediately!\nScore remaining hands.\n\nCumulative match: first\nto exceed limit loses."
 
 [node name="Page11" parent="Pages" unique_id=770055666 instance=ExtResource("1_kcg8g")]
-visible = false
-card_name = "3-Player"
-card_description = "Each player gets 4 cards instead of 6.
-
-Same rules."
+card_name = "Covering 6"
+card_description = "After playing a 6, cover\nwith: another 6, same\nsuit card, or any Jack.\n\nCannot play 6/Ace as\nlast card to win."
 
 [connection signal="pressed" from="LeftButton" to="." method="_on_left_button_pressed"]
 [connection signal="pressed" from="RightButton" to="." method="_on_right_button_pressed"]
