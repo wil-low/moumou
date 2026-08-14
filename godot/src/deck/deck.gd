@@ -6,7 +6,7 @@ var _selected_cards: Array[int] = []
 @export var fan_offset := 0
 @export var max_show := -1  # -1 = no limit, 0..N = max fanned; extras stack under last
 
-const NUM_RANKS := 13  # 2-A
+const NUM_RANKS := 9  # 6-A
 const RANKS_PER_TYPE := 4
 
 
@@ -21,47 +21,42 @@ func clear() -> void:
 
 
 func prepare_standard() -> void:
-	"""Prepare a 52-card standard deck: 13 ranks × 4 suits."""
+	"""Prepare a 36-card Moumou deck: 9 ranks (6-A) × 4 suits."""
 	clear()
 	var cards := []
 	for s in range(Card.Suit.size()):
 		for r in range(NUM_RANKS):
 			cards.append({"rank": r, "suit": s})
-	cards.shuffle()
+	shuffle()
 	for c_data in cards:
 		_create_and_add(c_data.rank, c_data.suit)
 
 
-func prepare_custom(player0: String, player1: String, table: String) -> void:
-	"""Prepare a deck from custom card strings.
-
-	Format: "Tc,2h,Ah" — rank char from RANK_NAMES + suit char from SUIT_NAMES.
-	"""
-	clear()
+func shuffle(seed: int = -1) -> void:
+	"""Fisher-Yates shuffle with optional seed for reproducibility."""
+	var arr := []
+	for child in get_children():
+		arr.append(child)
 	
-	var parts: Array = table.split(",")
-	assert(parts.size() == 4)
-	for card_str in parts:
-		var trimmed = card_str.strip_edges()
-		if !trimmed.is_empty():
-			_add_card_from_string(trimmed)
-	var sources: Array = [player1.split(","), player0.split(",")]
-	assert(sources[0].size() == sources[1].size())
-	for i in sources[0].size():
-		for s in sources:
-			var trimmed = s[i].strip_edges()
-			if !trimmed.is_empty():
-				_add_card_from_string(trimmed)
+	if seed >= 0:
+		randseed(seed)
+	
+	for i in range(arr.size() - 1, 0, -1):
+		var j := randi() % (i + 1)
+		arr.swap_at(i, j)
+	
+	clear()
+	for c in arr:
+		add_child(c)
 
 
-func _add_card_from_string(s: String) -> Card:
-	var rank_char := s[0]
-	var suit_char := s[1]
-	var rank_idx := Card.RANK_NAMES.find(rank_char)
-	var suit_idx := Card.SUIT_NAMES.find(suit_char)
-	if rank_idx < 0 or suit_idx < 0:
-		return null
-	return _create_and_add(rank_idx, suit_idx)
+func draw_card() -> Card:
+	"""Return top card and remove from deck."""
+	return pop()
+
+
+func is_empty() -> bool:
+	return get_child_count() == 0
 
 
 func pop() -> Card:
