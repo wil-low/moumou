@@ -81,6 +81,7 @@ var _table_cards: Array[Card] = []
 @onready var _player0: Player = $Player0
 @onready var _player1: Player = $Player1
 @onready var _player2: Player = $Player2
+@onready var _play_button: Button = $Table/PlayButton
 
 @onready var _message_box: ColorRect = $MessageBox
 @onready var _message_label: Label = $MessageBox/MessageLabel
@@ -195,6 +196,7 @@ func initial_deal() -> void:
 
 	_table.show()
 	_start_turn()
+	_update_play_button()
 
 
 func _deal_card_to_player(player_idx: int, duration: float = 0.3) -> void:
@@ -463,6 +465,7 @@ func apply_pending_effects_and_move_to_played() -> void:
 
 	# Transition to next state
 	_game.game_mode = GameMode.MODE_PLAYER_MOVE
+	_update_play_button()
 
 
 # ─── Deck Recycling (Task #43-44) ───────────────────────────────────────────
@@ -554,6 +557,7 @@ func play_card(card_idx: int, player_idx: int) -> void:
 
 	# Next turn
 	_next_turn()
+	_update_play_button()
 
 
 # ─── AI (Task #50-51) ───────────────────────────────────────────────────────
@@ -654,6 +658,7 @@ func _ai_demand_suit() -> void:
 
 	_game.flags |= Flag.FLAG_RESTRICT_VALUE
 	_game.game_mode = GameMode.MODE_PLAYER_MOVE
+	_update_play_button()
 
 
 # ─── Human Input ─────────────────────────────────────────────────────────────
@@ -781,6 +786,16 @@ func _on_score_button_pressed() -> void:
 	scores_pressed.emit()
 
 
+func _update_play_button() -> void:
+	"""Task #55: Highlight button when there are pending effects."""
+	if _play_button:
+		if _table_cards.size() > 0 and _game.game_mode == GameMode.MODE_PLAYER_MOVE:
+			_play_button.modulate = Color(1, 1, 1, 1.0)
+			_play_button.visible = true
+		else:
+			_play_button.modulate = Color(1, 1, 1, 0.3)
+			_play_button.visible = true
+
 func _on_play_button_pressed() -> void:
 	"""Task #54: Apply pending effects, move cards to played pile."""
 	if _game.game_mode != GameMode.MODE_PLAYER_MOVE:
@@ -803,6 +818,8 @@ func _on_play_button_pressed() -> void:
 
 	# Next turn
 	_next_turn()
+
+	_update_play_button()
 
 
 func _on_scores_back_pressed() -> void:
