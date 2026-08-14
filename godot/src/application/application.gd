@@ -6,8 +6,7 @@ extends Node2D
 @onready var _stats: Stats = $Stats
 @onready var _help: Node2D = $Help
 @onready var _pause: Node2D = $Pause
-@onready var _scores: Scores = $Scores
-@onready var _winner: Node2D = $Winner
+
 
 @export var random_seed: int = 0
 @export var speed_run: String = ""
@@ -22,7 +21,6 @@ func _ready() -> void:
 	seed(random_seed if random_seed != 0 else Time.get_ticks_usec())
 
 	_help.max_score = max_score
-	_scores.max_score = max_score
 
 	var platform := OS.get_name()
 	if platform == "Android" or platform == "iOS":
@@ -52,7 +50,7 @@ func _ready() -> void:
 		#Engine.print_to_stdout = false
 		_main.game_won.disconnect(_on_main_game_won)
 		_main.save_stats.disconnect(save_config)
-		_main.init_players(42, max_score, true)
+		_main.init_players(max_score, true, [Player.AI_Level.Human, Player.AI_Level.Level_1])
 		_start.hide()
 		_main.show()
 	else:
@@ -93,7 +91,7 @@ func _on_level_selector_levels_changed(levels: Array[Player.AI_Level], speed: in
 	for i in _main._players.size():
 		_main._players[i].ai_level = levels[i]
 	Animator._speed = pow(2, speed)
-	vs_mode = _derive_vs_mode(levels)
+	_vs_mode = _derive_vs_mode(levels)
 	save_config()
 	_start.show()
 
@@ -106,13 +104,9 @@ func _on_main_menu_pressed() -> void:
 
 func prepare_main() -> void:
 	"""Check for saved game — load it or start fresh."""
-	_main.init_players(random_seed if random_seed != 0 else Time.get_ticks_usec(), max_score, false, _vs_mode)
+	_main.init_players(max_score, false, [], _vs_mode)
 	_main.show()
-	if FileAccess.file_exists(Main.SAVE_PATH):
-		_main._load_game()
-		_main._start_turn()
-	else:
-		_main._new_game()
+	_main._new_game()
 
 func _on_start_play_pressed() -> void:
 	prepare_main()
@@ -141,14 +135,11 @@ func _on_pause_resume_pressed() -> void:
 
 func _on_pause_scores_pressed() -> void:
 	_pause.hide()
-	_scores.set_values(_main._show_scores())
-	_scores.show()
+	_pause.show()
 
 
 func _on_pause_exit_pressed() -> void:
 	# Delete autosave before leaving — no lingering save for next session
-	if FileAccess.file_exists(Main.SAVE_PATH):
-		DirAccess.remove_absolute(Main.SAVE_PATH)
 	_main.interrupted = true
 	Animator.kill_tweens()
 	_main.get_tree().paused = false
@@ -201,15 +192,12 @@ func _on_pause_mode_changed(mode: int) -> void:
 		levels = [Player.AI_Level.Level_2, Player.AI_Level.Level_2]
 	for i in levels.size():
 		_main._players[i].ai_level = levels[i]
-	_main._players[2].ai_level = Player.AI_Level.Disabled
-	_main._players[3].ai_level = Player.AI_Level.Disabled
 	_pause.hide()
 	_main.get_tree().paused = false
 	_main.show()
 
 
 func _on_scores_back_pressed() -> void:
-	_scores.hide()
 	_main.get_tree().paused = false
 	_main.show()
 
@@ -232,26 +220,19 @@ static func _parse_speed_run(speed_run: String) -> Array[Player.AI_Level]:
 		assert(level >= 1 and level <= 4, "Invalid speed_run level '" + trimmed + "' — must be 1-4")
 		result.append(level)
 	assert(result.size() >= 2 and result.size() <= 3, "speed_run must specify 2-3 players, got " + str(result.size()))
-	# Pad remaining slots to 4 with Disabled
-	while result.size() < 4:
-		result.append(Player.AI_Level.Disabled)
 	return result
 
 
 func _on_main_game_won(player_idx: int, scores: Array[int], players: Array[Player]) -> void:
 	# Update totals_and_wins: [games_played, wins] per level (H1234)
 	for p in players:
-		if p.ai_level == Player.AI_Level.Disabled:
-			continue
 		_stats._totals_and_wins[2 * p.ai_level] += 1
 		if p.idx == player_idx:
 			_stats._totals_and_wins[2 * p.ai_level + 1] += 1
 	_stats.update_labels()
 	save_config()
-	_winner.set_values(player_idx, scores, players)
-	_winner.show()
+	pass  # winner scene removed
 
 
 func _on_winner_exited() -> void:
-	_winner.hide()
 	_start.show()

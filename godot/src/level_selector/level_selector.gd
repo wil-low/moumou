@@ -17,13 +17,7 @@ func set_levels(arr: Array[Player], speed: int) -> void:
 func _on_back_button_pressed() -> void:
 	var result: Array[Player.AI_Level]
 	result.resize(_levels.get_child_count())
-	var player_count := 0
 	for level in _levels.get_children():
 		result[level.player_num] = level.ai_level
-		if level.ai_level != Player.AI_Level.Disabled:
-			player_count += 1
-	if player_count == 2:
-		hide()
-		levels_changed.emit(result, _speed_level.level)
-	else:
-		print("Need exactly 2 players for Moumou")
+	hide()
+	levels_changed.emit(result, _speed_level.level)

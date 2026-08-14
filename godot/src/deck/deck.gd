@@ -38,12 +38,15 @@ func shuffle(seed: int = -1) -> void:
 	for child in get_children():
 		arr.append(child)
 	
+	var rng := RandomNumberGenerator.new()
 	if seed >= 0:
-		randseed(seed)
+		rng.seed = seed
 	
 	for i in range(arr.size() - 1, 0, -1):
-		var j := randi() % (i + 1)
-		arr.swap_at(i, j)
+		var j := rng.randi() % (i + 1)
+		var tmp: Node = arr[i]
+		arr[i] = arr[j]
+		arr[j] = tmp
 	
 	clear()
 	for c in arr:

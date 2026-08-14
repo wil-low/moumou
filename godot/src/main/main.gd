@@ -357,11 +357,11 @@ func find_valid_moves(player_idx: int) -> ValidMoves:
 		result.flags |= Flag.FLAG_PASS
 		return result
 
-	var hand_cards := p.hand.get_children()
+	var hand_cards: Array[Node] = p.hand.get_children()
 	var last_card := _get_last_table_card()
 
 	for i in range(hand_cards.size()):
-		var card := hand_cards[i]
+		var card: Card = hand_cards[i] as Card
 		if _is_card_playable(card, last_card):
 			result.items.append(card)
 			result.count += 1
@@ -515,14 +515,14 @@ func apply_pending_effects_and_move_to_played() -> void:
 
 	# Move table cards to played pile
 	while _table_cards.size() > 0:
-		var card := _table_cards.pop_front()
+		var card: Card = _table_cards.pop_front()
 		_game.played.append(card)
 
 	# Keep last 4 visible on central display
 	_central_display.clear()
-	var visible_count := mini(4, _game.played.size())
+	var visible_count: int = mini(4, _game.played.size())
 	for i in range(_game.played.size() - visible_count, _game.played.size()):
-		var card := _game.played[i]
+		var card: Card = _game.played[i]
 		_central_display.add_card(card)
 
 	# Check for Moumou
@@ -563,7 +563,7 @@ func check_recycle_deck() -> void:
 	# Clear recycled from table
 	_table_cards.resize(maxi(0, _table_cards.size() - 4))
 	_central_display.clear()
-	var visible_count := mini(4, _table_cards.size())
+	var visible_count: int = mini(4, _table_cards.size())
 	for i in range(_table_cards.size() - visible_count, _table_cards.size()):
 		if i >= 0:
 			_central_display.add_card(_table_cards[i])
@@ -577,7 +577,7 @@ func play_card(card_idx: int, player_idx: int) -> void:
 	if not p or card_idx < 0 or card_idx >= p.hand.get_card_count():
 		return
 
-	var card := p.hand.get_child(card_idx)
+	var card: Card = p.hand.get_child(card_idx) as Card
 	# Remove from hand
 	p.hand.remove_child(card)
 	card.reparent(_animation_layer)

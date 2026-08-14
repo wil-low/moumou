@@ -1,0 +1,162 @@
+
+## Task #3: Archive Tablanette-specific files
+- Archived capture.gd, move.gd, scores/ to tablanette_archive/
+- Kept shared: card, deck, animator, player, help, pause, start, level_selector, digit_sprite, tres, Gamebuino.ttf
+- Files changed: 15 files moved/archived + GRILL-ME.md + progress.txt added
+- No blockers
+
+## Task #4: src/tres/ directory
+- Already exists with label_settings.tres, label_settings_sp3.tres
+- No changes needed
+
+## Task #5: Art assets cover Moumou rank set (6-A, 4 suits = 36 cards)
+- card.gd uses text labels for ranks (RANK_LABELS array), sprite frames for suits (suit.png 4 frames)
+- Covers all 36 Moumou cards (ranks 6-A in 4 suits) via label rendering
+- No changes needed
+
+## Task #6: Update Card Rank enum to Moumou (6-A) + get_value()
+- Replaced 13-card Rank enum (2-A) with 9-card Moumou set (6-A: Six,Seven,Eight,Nine,Jack,Queen,King,Ace)
+- Updated RANK_NAMES="6789TJQKA", RANK_LABELS=["6","7","8","9","T","J","Q","K","A"]
+- Replaced get_point_value() (Tablanette) with get_value() (Moumou: J=20, A=15, K/Q=10, others=0)
+- NUM_RANKS: 13→9, RANKS_PER_TYPE kept at 4
+- Files changed: src/card/card.gd
+- Blocked: player.gd still references Rank.Two and get_point_value() → Task #19+
+
+## Task #7-11: Card enum/suit/value/faceup/selected/art verification
+- Task #7: Suit enum has CLUBS DIAMONDS HEARTS SPADES ✓
+- Task #8: get_value() already implemented (J=20 A=15 K/Q=10 others=0) ✓
+- Task #9: faceup property exists with setter ✓
+- Task #10: selected property with modulate alpha highlight exists ✓
+- Task #11: Art covers all 36 cards via text labels + 4 suit sprite frames ✓
+- No changes needed
+
+## Task #12: Adapt Deck scene
+- NUM_RANKS 13→9, prepare_standard() creates 36 cards (6-A × 4 suits)
+- Added shuffle(seed) with Fisher-Yates + optional seed for reproducibility
+- Added draw_card() (wraps pop()), is_empty()
+- Removed prepare_custom() + _add_card_from_string() (Tablanette-specific)
+- Files changed: src/deck/deck.gd
+- No blockers
+
+## Task #19: Player scene adapted for Moumou
+- Removed Tablanette fields: tablanette_points, captured_card_points, captured_card_count, previous_score, round_score
+- Removed register_capture(), get_capture_options(), play_card(), ai_play()
+- Removed all AI capture helpers (Level_1-4, _ai_capture_value, _ai_evaluate_move, _ai_dangerous_cards_value, _ai_avg_table_value)
+- Removed AI_Level.Level_3/Level_4 (keep Human, Level_1, Level_2)
+- Defined inline Move class: card, cards (combo), suit
+- Kept: card_clicked/move_chosen signals, hand, ai_level+badge, is_human(), is_empty(), clear_hand(), is_active()
+- Files changed: src/player/player.gd (11+ / 147-)
+- No blockers
+
+## Task #30-33: FSM enum, GameData, flags, ValidMoves in main.gd
+- Rewrote main.gd from Tablanette to Moumou (~660 lines)
+- Defined GameMode enum (MODE_PLAYER_MOVE/ANIMATE/SELECT_SUIT/ROUND_OVER)
+- Defined Flag enum (DRAW, PASS, RESTRICT_VALUE, MOUMOU, EMPTY_HAND, OPPONENT_SKIPS, DEMAND_SUIT)
+- Defined GameData class with all game state fields
+- Defined ValidMoves class (items, count, flags)
+- Implemented: initial_deal(), play_card(), _next_turn(), find_valid_moves(), apply_card_effects(), check_moumou()
+- Implemented: AI move selection (L1=first valid, L2=random), AI suit demand (L1=random, L2=most cards)
+- Implemented: card effects (7/8/Kc draws, Ace skip, Jack demand), deck recycling, round-over display
+- Blocked: main.tscn still has Tablanette nodes (Player2, CaptureButton, AddButton, CapturePile) - not blocking gameplay
+- Blocked: no human-vs-AI mode selection wiring yet (init_players needs vs_mode param)
+- Blocked: central display button not wired up yet (task #53)
+- Blocked: help screen not updated (task #76)
+- Blocked: start screen/level selector not updated (tasks #83-85)
+- Files changed: src/main/main.gd
+
+## Task #53: Central display button
+- Added PlayButton to main.tscn (10x10, flat button under Table)
+- Wired pressed signal to _on_play_button_pressed
+- Fixed undeclared _table_cards and _players arrays in main.gd
+- Fixed _on_message_button_pressed to await delay then call _on_round_over_continue
+- Files changed: src/main/main.gd, src/main/main.tscn
+- Blocked: _on_play_button_pressed handler not yet implemented (task #54)
+- Blocked: play_card() still applies effects immediately instead of waiting for button click
+- Blocked: button highlighting for pending effects not implemented (task #55)
+
+## Task #54: Central display button handler
+- Added _on_play_button_pressed(): apply_pending_effects_and_move_to_played → check Moumou → check empty hand → _next_turn
+- Fixed typo: FLAG_OPPONENT_SKITS → FLAG_OPPONENT_SKIPS in _next_turn
+- Fixed draw count: start at 0 not 1 in apply_pending_effects_and_move_to_played
+- Fixed _next_turn: opponent skip keeps current player's turn (Ace/8/Kc effect)
+- Files changed: src/main/main.gd
+- Blocked: button highlighting for pending effects (task #55)
+- Blocked: game loop process_game() calls _ai_select_move() every frame (potential await re-entry)
+- Blocked: _show_round_over called twice (from play_card and _on_message_button_pressed)
+
+## Task #55: Play button highlighting
+- Added _update_play_button(): bright modulate when cards on table, dimmed when empty
+- Called after all state transitions: initial_deal, apply_pending_effects, play_card, _ai_demand_suit, _on_play_button_pressed
+- Button always visible; visual feedback via modulate alpha only
+- Files changed: src/main/main.gd
+- No blockers
+
+## Task #66: Round-Over Screen (mini-decks + cumulative scores)
+- Added RoundOverPanel with VBoxContainer (RoundOverTitle, Subtitle, P1/P2 hands+scores, continue button)
+- _create_mini_card(): scaled (0.6x) card instances for round-over display
+- Cumulative scores tracked across rounds, reset on new match
+- RoundOverButton wired to _on_round_over_continue
+- Files changed: src/main/main.tscn, src/main/main.gd
+- No blockers
+
+## Task #76-80: Help screen updated to Moumou rules
+- Page1: How to Play (quick reference)
+- Page2: Playing Cards (matching rules)
+- Page3: Special 6 (covering rules)
+- Page4: Special 7 (opponent draws 1)
+- Page5: Special 8 (opponent draws 2 + skip)
+- Page6: Special Jack (demand suit)
+- Page7: Special Ace (opponent skips)
+- Page8: Special Kc (opponent draws 5 + skip)
+- Page9: Scoring (J=20 A=15 K/Q=10)
+- Page10: Moumou rule
+- Page11: Covering 6 (endgame restriction)
+- help.gd unchanged ({max_score} placeholder no-op)
+- Files changed: src/help/help.tscn
+- No blockers
+
+## Task #57-65: Main Scene Layout
+- Verified 84x48 viewport (672/8=84, 384/8=48)
+- Player0 at bottom (1,34), Player1 at top (1,4)
+- Deck icon at (-10,16), Table at (12,19), PlayButton at (16,0)-(26,10)
+- ScoreLabel on right (78,31)-(82,37)
+- CentralDisplay serves as played cards display (last 4 visible)
+- Removed Tablanette artifacts: Player2, CaptureMarker, CaptureButton, AddButton, CapturePile
+- Removed Capture autoload from project.godot
+- Fixed duplicate connection in main.tscn
+- Files changed: src/main/main.tscn, src/main/main.gd, src/project.godot
+- No blockers
+
+## Task #47: Game Loop
+- Added _process() calling process_game() every frame
+- Extracted _ai_turn() coroutine to fix await-in-per-frame bug
+- Guarded AI turn with _ai_waiting flag (prevents re-entry)
+- AI: no valid moves → draw if FLAG_DRAW, else pass; L1=pick first, L2=random
+- Files changed: src/main/main.gd
+- No blockers
+
+## Task #81-82: Pause Menu - AI mode selector
+- Added MODE button + ModePanel with 4 mode options (H/H, H/AI, AI/H, AI/AI)
+- Added mode_changed signal to pause.gd with visual button highlighting
+- Added _on_pause_mode_changed() in application.gd to update player AI levels mid-game
+- Wired signal in application.tscn
+- Files changed: src/pause/pause.gd, src/pause/pause.tscn, src/application/application.gd, src/application/application.tscn
+- No blockers
+
+
+## Task #83-85: Start screen & level selector
+- start.tscn: title "TABLANETTE" → "MOUMOU"
+- level_selector.tscn: removed P_2 (Moumou is 2-player only)
+- level_selector.gd: validation `player_count > 1` → `player_count == 2`, removed Tablanette file cleanup
+- player_level.gd: Level_4 → Level_2 (Moumou only has Human/L1/L2)
+- application.gd: added `_vs_mode` variable, `_derive_vs_mode()` helper, passes vs_mode to init_players
+- main.gd: added vs_mode 2 (AI/Human) case to init_players
+- No blockers
+
+
+## Task: Remove Tablanette leftovers from Animator
+- Removed 3 unused methods: show_tablanette_announcement, highlight_captured_cards, show_score_popup
+- All were dead code (0 callers in Moumou codebase)
+- animator.gd reduced from ~140 to ~97 lines
+- Files changed: src/animator/animator.gd (-43)
+- No blockers

@@ -29,7 +29,7 @@ enum State { IDLE, HUMAN_SELECT }
 var _state: State = State.IDLE
 
 @export var idx: int = 0
-@onready var hand: Deck = $Hand
+var hand = null
 @onready var _badge: Sprite2D = $Badge
 @onready var current_mark: ColorRect = $Current
 
@@ -42,6 +42,9 @@ var ai_level: AI_Level = AI_Level.Level_1:
 			_badge.frame = ai_level - 1
 		_badge.visible = ai_level > AI_Level.Human
 
+
+func _ready() -> void:
+	hand = $Hand as Deck
 
 func add_card(card: Card) -> void:
 	if is_human():
