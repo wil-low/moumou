@@ -94,49 +94,6 @@ func flash(loops: int, nodes: Array[Node]) -> Signal:
 	return _immediate()
 
 
-func show_tablanette_announcement(targets: Array[Node]) -> Signal:
-	"""Flash target nodes (player pile + table) with Tablanette effect."""
-	if _speed == 0 or targets.is_empty():
-		return _immediate()
-	for _i in 3:
-		var tw = _tween_host.create_tween().set_trans(Tween.TRANS_SINE).set_parallel()
-		for n in targets:
-			tw.tween_property(n, "modulate:a", 0.3, _d(0.2))
-		await tw.finished
-		tw = _tween_host.create_tween().set_trans(Tween.TRANS_SINE).set_parallel()
-		for n in targets:
-			tw.tween_property(n, "modulate:a", 1.0, _d(0.2))
-		await tw.finished
-	return _immediate()
-
-
-func highlight_captured_cards(cards: Array[Card]) -> Signal:
-	"""Pulse captured cards to show they are being captured."""
-	if _speed == 0 or cards.is_empty():
-		return _immediate()
-	var tw = _tween_host.create_tween().set_trans(Tween.TRANS_SINE).set_parallel()
-	for card in cards:
-		tw.tween_property(card, "modulate:a", 0.4, _d(0.15))
-	await tw.finished
-	tw = _tween_host.create_tween().set_trans(Tween.TRANS_SINE).set_parallel()
-	for card in cards:
-		tw.tween_property(card, "modulate:a", 1.0, _d(0.15))
-	await tw.finished
-	return _immediate()
-
-
-func show_score_popup(target: Node, points: int) -> Signal:
-	"""Flash target node to indicate score gain."""
-	if _speed == 0 or target == null:
-		return _immediate()
-	var tw = _tween_host.create_tween().set_trans(Tween.TRANS_SINE).set_parallel()
-	tw.tween_property(target, "modulate:a", 0.2, _d(0.1))
-	await tw.finished
-	tw = _tween_host.create_tween().set_trans(Tween.TRANS_SINE).set_parallel()
-	tw.tween_property(target, "modulate:a", 1.0, _d(0.1))
-	await tw.finished
-	return _immediate()
-
 
 func kill_tweens() -> void:
 	"""Free and replace the tween host, killing all active tweens."""
