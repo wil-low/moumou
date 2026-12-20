@@ -31,41 +31,41 @@ const char helpTitles[][12] PROGMEM = {"ABOUT",  "GOAL",    "TURN",
 
 const char helpAbout[] PROGMEM = "Moumou\n"
                                  "36 cards, 2 players\n"
-                                 "5 cards each\n"
+                                 "5 cards each.\n"
                                  "Last 4 table cards\n"
-                                 "are visible";
+                                 "are visible.";
 
 const char helpGoal[] PROGMEM = "Empty your hand\n"
                                 "or trigger Moumou\n"
-                                "to end the round\n"
-                                "Then score hands";
+                                "to end the round.\n"
+                                "Then score hands.";
 
-const char helpTurn[] PROGMEM = "Match rank or suit\n"
-                                "Jacks always play\n"
-                                "Play same-rank sets\n"
-                                "Draw till playable";
+const char helpTurn[] PROGMEM = "Match rank or suit.\n"
+                                "Jacks always play.\n"
+                                "Play same-rank sets.\n"
+                                "Draw till playable.";
 
-const char helpSix[] PROGMEM = "6 follows any card\n"
+const char helpSix[] PROGMEM = "6 follows any card.\n"
                                "Cover with 6, same\n"
-                               "suit, or any Jack\n"
-                               "Draw until covered";
+                               "suit, or any Jack.\n"
+                               "Draw until covered.";
 
-const char helpEffects[] PROGMEM = "7: opponent draws 1\n"
-                                   "8: draws 2 + skips\n"
-                                   "Ace: opponent skips\n"
-                                   "Kc: draws 5 + skips\n"
-                                   "7,8 draws add up";
+const char helpEffects[] PROGMEM = "7: opponent draws 1.\n"
+                                   "8: draws 2 + skips.\n"
+                                   "Ace: opponent skips.\n"
+                                   "Kc: draws 5 + skips.\n"
+                                   "7,8 draws add up.";
 
-const char helpJack[] PROGMEM = "Jack: demand a suit\n"
+const char helpJack[] PROGMEM = "Jack: demand a suit.\n"
                                 "Match suit or play J\n"
-                                "If not, draw 1 card\n"
-                                "Then skip if stuck\n"
+                                "If not, draw 1 card.\n"
+                                "Then skip if stuck.\n"
                                 "Several Js: one suit";
 
 const char helpMoumou[] PROGMEM = "Last 4 table cards\n"
                                   "all same rank?\n"
-                                  "Moumou! Round ends\n"
-                                  "Score both hands";
+                                  "Moumou! Round ends.\n"
+                                  "Score both hands.";
 
 const char helpScoring[] PROGMEM = "J = 20, A = 15\n"
                                    "Q,K = 10, Others = 0\n"
@@ -73,8 +73,8 @@ const char helpScoring[] PROGMEM = "J = 20, A = 15\n"
                                    "Over limit: you lose";
 
 const char helpControls[] PROGMEM = "Arrows: move cursor\n"
-                                    "\25  play / confirm\n"
-                                    " \27 pause menu\n"
+                                    "\25  play / confirm \n"
+                                    " \27 pause menu     \n"
                                     "\26  cancel in menus\n";
 
 const HelpPage helpPages[] PROGMEM = {
