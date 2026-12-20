@@ -25,14 +25,20 @@ struct HelpPage {
 
 // Each body has at most five lines and each line is at most 20 characters,
 // leaving a little breathing room on the 84-pixel display.
-const char helpTitles[][12] PROGMEM = {
-    "ABOUT", "TURN", "SIX", "EFFECTS", "JACK", "MOUMOU", "SCORING", "CONTROLS"};
+const char helpTitles[][12] PROGMEM = {"ABOUT",  "GOAL",    "TURN",
+                                       "SIX",    "EFFECTS", "JACK",
+                                       "MOUMOU", "SCORING", "CONTROLS"};
 
 const char helpAbout[] PROGMEM = "Moumou\n"
                                  "36 cards, 2 players\n"
                                  "5 cards each\n"
                                  "Last 4 table cards\n"
                                  "are visible";
+
+const char helpGoal[] PROGMEM = "Empty your hand\n"
+                                "or trigger Moumou\n"
+                                "to end the round\n"
+                                "Then score hands";
 
 const char helpTurn[] PROGMEM = "Match rank or suit\n"
                                 "Jacks always play\n"
@@ -72,10 +78,11 @@ const char helpControls[] PROGMEM = "Arrows: move cursor\n"
                                     "\26  cancel in menus\n";
 
 const HelpPage helpPages[] PROGMEM = {
-    {helpTitles[0], helpAbout},   {helpTitles[1], helpTurn},
-    {helpTitles[2], helpSix},     {helpTitles[3], helpEffects},
-    {helpTitles[4], helpJack},    {helpTitles[5], helpMoumou},
-    {helpTitles[6], helpScoring}, {helpTitles[7], helpControls},
+    {helpTitles[0], helpAbout},    {helpTitles[1], helpGoal},
+    {helpTitles[2], helpTurn},     {helpTitles[3], helpSix},
+    {helpTitles[4], helpEffects},  {helpTitles[5], helpJack},
+    {helpTitles[6], helpMoumou},   {helpTitles[7], helpScoring},
+    {helpTitles[8], helpControls},
 };
 
 #define NUM_HELP_PAGES (sizeof(helpPages) / sizeof(helpPages[0]))
