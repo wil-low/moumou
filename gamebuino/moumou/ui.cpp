@@ -305,15 +305,15 @@ askAgain:
 void UI::pause() {
 askAgain:
     switch (gb.menu(pauseMenu, _mode == MODE_PLAYER_MOVE ? 5 : 4)) {
-    case 2:
+    case 1:
         // statistics
         displayStatistics();
         goto askAgain;
-    case 3:
+    case 2:
         // help
         showHelp();
         goto askAgain;
-    case 1:
+    case 3:
         // Quit the game
         showTitle();
         break;

@@ -93,16 +93,16 @@ const char helpFooter[] PROGMEM = "\25 back";
 const char option0[] PROGMEM = "You vs L1";
 const char option1[] PROGMEM = "You vs L2";
 const char option2[] PROGMEM = "L2  vs L1";
-const char statisticsOption[] PROGMEM = "Game statistics";
+const char statisticsOption[] PROGMEM = "Statistics";
 const char helpOption[] PROGMEM = "Help";
 const char *const newGameMenu[] PROGMEM = {option0, option1, option2,
                                            helpOption};
 
-const char quitOption[] PROGMEM = "Quit game";
-const char resumeOption[] PROGMEM = "Resume game";
+const char resumeOption[] PROGMEM = "Resume";
 const char saveOption[] PROGMEM = "Save for later";
-const char *const pauseMenu[] PROGMEM = {
-    resumeOption, quitOption, statisticsOption, helpOption, saveOption};
+const char quitOption[] PROGMEM = "Quit";
+const char *const pauseMenu[] PROGMEM = {resumeOption, statisticsOption,
+                                         helpOption, quitOption, saveOption};
 
 const char round_complete[] PROGMEM = "ROUND COMPLETE:";
 const char empty_hand[] PROGMEM = "EMPTY HAND";
