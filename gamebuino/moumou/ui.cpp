@@ -1,6 +1,7 @@
 #include "ui.h"
 #include "ai.h"
 #include "config.h"
+#include "progmem.h"
 #include <EEPROM.h>
 #include <Gamebuino.h>
 
@@ -174,14 +175,15 @@ const char option0[] PROGMEM = "You vs L1";
 const char option1[] PROGMEM = "You vs L2";
 const char option2[] PROGMEM = "L2  vs L1";
 const char statisticsOption[] PROGMEM = "Game statistics";
+const char helpOption[] PROGMEM = "Help";
 const char *const newGameMenu[] PROGMEM = {option0, option1, option2,
-                                           statisticsOption};
+                                           helpOption};
 
 const char quitOption[] PROGMEM = "Quit game";
 const char resumeOption[] PROGMEM = "Resume game";
 const char saveOption[] PROGMEM = "Save for later";
-const char *const pauseMenu[] PROGMEM = {resumeOption, quitOption,
-                                         statisticsOption, saveOption};
+const char *const pauseMenu[] PROGMEM = {
+    resumeOption, quitOption, statisticsOption, helpOption, saveOption};
 
 bool continueGame;
 
@@ -217,6 +219,82 @@ UI::UI() {
     memset(_versusWon, 0, sizeof(_versusWon));
 }
 
+static uint8_t helpStringLength(const char *text) {
+    uint8_t len = 0;
+    while (pgm_read_byte(text + len) != '\0')
+        ++len;
+    return len;
+}
+
+// Print a flash-resident string one newline-delimited line at a time.
+static void printCenteredLines(const char *text) {
+    const char *line = text;
+    gb.display.textWrap = false;
+    while (true) {
+        uint8_t len = 0;
+        uint8_t c;
+        while ((c = pgm_read_byte(line + len)) != '\0' && c != '\n')
+            ++len;
+        gb.display.cursorX = (LCDWIDTH - len * gb.display.fontWidth) / 2;
+        for (uint8_t i = 0; i < len; ++i)
+            gb.display.write(pgm_read_byte(line + i));
+        if (c == '\0')
+            break;
+        gb.display.write('\n');
+        line += len + 1;
+    }
+}
+
+static void drawHelp(uint8_t page) {
+    // The page table is in flash, so fetch its string pointers first.
+    const char *title = (const char *)pgm_read_word(&helpPages[page].title);
+    const char *text = (const char *)pgm_read_word(&helpPages[page].text);
+
+    gb.display.setColor(BLACK);
+    gb.display.fontSize = 1;
+    gb.display.textWrap = false;
+    uint8_t titleLen = helpStringLength(title);
+    gb.display.cursorX = (LCDWIDTH - titleLen * gb.display.fontWidth) / 2;
+    gb.display.cursorY = 1;
+    gb.display.print((const __FlashStringHelper *)title);
+    if (page > 0)
+        gb.display.drawChar(2, 1, '\x11', 1); // left arrow
+    if (page + 1 < NUM_HELP_PAGES)
+        gb.display.drawChar(LCDWIDTH - 6, 1, '\x10', 1); // right arrow
+
+    gb.display.cursorY = 10;
+    printCenteredLines(text);
+
+    uint8_t footerLen = helpStringLength(helpFooter);
+    gb.display.cursorX = LCDWIDTH - footerLen * gb.display.fontWidth;
+    gb.display.cursorY = LCDHEIGHT - gb.display.fontHeight - 1;
+    gb.display.print((const __FlashStringHelper *)helpFooter);
+}
+
+void UI::showHelp() {
+    uint8_t page = 0;
+    gb.display.persistence = true;
+    gb.display.clear();
+
+    while (true) {
+        if (gb.update()) {
+            if (gb.buttons.pressed(BTN_LEFT)) {
+                if (page > 0)
+                    --page;
+            } else if (gb.buttons.pressed(BTN_RIGHT)) {
+                if (page + 1 < NUM_HELP_PAGES)
+                    ++page;
+            } else if (gb.buttons.pressed(BTN_A) || gb.buttons.pressed(BTN_C)) {
+                gb.display.clear();
+                gb.display.persistence = false;
+                return;
+            }
+            gb.display.clear();
+            drawHelp(page);
+        }
+    }
+}
+
 void UI::showTitle() {
     gameState._players[0]._score = 0;
     gameState._players[1]._score = 0;
@@ -241,12 +319,12 @@ start:
 
     char menuOption;
 askAgain:
-    menuOption = gb.menu(newGameMenu, 3);
+    menuOption = gb.menu(newGameMenu, 4);
     switch (menuOption) {
     case -1:
         goto start;
-    case VersusMode::VersusCount:
-        displayStatistics();
+    case 3:
+        showHelp();
         goto askAgain;
     default:
         _versusMode = menuOption;
@@ -271,16 +349,20 @@ askAgain:
 
 void UI::pause() {
 askAgain:
-    switch (gb.menu(pauseMenu, _mode == MODE_PLAYER_MOVE ? 4 : 3)) {
+    switch (gb.menu(pauseMenu, _mode == MODE_PLAYER_MOVE ? 5 : 4)) {
     case 2:
         // statistics
         displayStatistics();
+        goto askAgain;
+    case 3:
+        // help
+        showHelp();
         goto askAgain;
     case 1:
         // Quit the game
         showTitle();
         break;
-    case 3:
+    case 4:
         // Save for later
         writeEeprom(true);
         showTitle();

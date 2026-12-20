@@ -59,6 +59,7 @@ class UI {
     uint16_t _versusWon[VersusMode::VersusCount];
 
     void showTitle();
+    void showHelp();
     void pause();
     void animateMove(Pile *src, byte srcIdx, Pile *dst, byte dstIdx);
 
